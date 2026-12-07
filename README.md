@@ -1,5 +1,7 @@
 # 音乐宇宙 · SONORA
 
+[打开线上网站](https://sonora-music-universe.vercel.app/) · Vercel Hobby
+
 SONORA 是一个在浏览器里运行的音乐可视化装置。导入本地音乐，或播放内置的原创合成音轨 **Perihelion**，即可看到实时频谱如何改变空间中的线条、粒子和地形。
 
 ## 使用

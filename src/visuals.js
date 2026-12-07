@@ -61,7 +61,10 @@ function background(ctx, width, height, style, time, response, thumbnail) {
 function projector(width, height, style, scene, orbit, thumb) {
   const tilt = style.tilt + orbit.y;
   const roll = style.roll + orbit.x * .25;
-  const scale = scene === 2 ? min(width * .225, height * .49) : min(width * .207, height * (scene === 0 ? .247 : .275));
+  const horizontalScale = thumb ? .207 : .175;
+  const scale = scene === 2
+    ? min(width * .225, height * .49)
+    : min(width * horizontalScale, height * (scene === 0 ? .247 : .275));
   const yaw = orbit.x;
   const cx = width / 2;
   const cy = height * (thumb ? .5 : .47);
