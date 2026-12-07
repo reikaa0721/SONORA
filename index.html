@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeede8">
+  <meta name="description" content="SONORA 音乐宇宙 — an instrument for seeing sound. Play a local track and explore three audio-reactive worlds.">
+  <title>SONORA — 音乐宇宙</title>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 32 32"><path d="M4 14v4m5-9v14m5-18v22m5-17v12m5-14v16m5-10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></symbol>
+    <symbol id="volume-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 0a4 4 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 17c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="SONORA home">
+        <span class="brand-mark"><svg><use href="#logo"/></svg></span>
+        <span>SONORA<span class="brand-period">.</span></span>
+      </a>
+      <span class="nav-description mono" lang="zh">音乐宇宙 <span>/</span> AUDIO VISUALIZER</span>
+      <button id="about" class="about mono" type="button">ABOUT <svg class="icon"><use href="#external"/></svg></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <div class="eyebrow mono"><span></span> AN AUDIOVISUAL INSTRUMENT</div>
+        <h1 id="title">See the sound<span>.</span></h1>
+        <p>Turn your music into living, three-dimensional forms.</p>
+      </div>
+      <div class="import">
+        <button id="import" class="import-button" type="button"><svg class="icon"><use href="#upload"/></svg> Import audio</button>
+        <span class="mono">MP3 / WAV / FLAC / M4A</span>
+        <input type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.opus,.aac,.aiff,.webm" hidden>
+      </div>
+    </section>
+
+    <div class="studio">
+      <section id="stage" class="stage" aria-label="3D visualizer">
+        <canvas id="universe" aria-hidden="true"></canvas>
+        <div class="stage-top">
+          <div class="feed mono"><span class="feed-dot"></span><span id="feed-label">STANDBY</span></div>
+          <button id="fullscreen" class="stage-button" type="button" aria-label="Enter fullscreen" title="Fullscreen · F"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+        <div class="stage-cross left" aria-hidden="true">+</div>
+        <div class="stage-cross right" aria-hidden="true">+</div>
+        <div class="stage-bottom">
+          <div class="stage-caption"><div id="scene-index" class="mono">FORM 01 / 03</div><h2 id="scene-name">Solar Flux</h2></div>
+          <div class="spectrum-wrap">
+            <canvas id="spectrum" width="260" height="58" aria-label="Audio frequency spectrum"></canvas>
+            <div class="spectrum-label mono"><span>20 Hz</span><span>20 kHz</span></div>
+          </div>
+        </div>
+        <div id="drop-overlay" class="drop-overlay" aria-hidden="true"><svg class="icon"><use href="#upload"/></svg><strong>Drop audio here</strong></div>
+      </section>
+
+      <aside class="scenes" aria-labelledby="scenes-title">
+        <div class="scenes-head"><h2 id="scenes-title">Visual forms</h2><span class="mono">01 — 03</span></div>
+        <div class="scene-list">
+          <button class="scene-card" type="button" data-scene="0" aria-pressed="true">
+            <canvas class="scene-thumb" width="180" height="124" aria-hidden="true"></canvas>
+            <span class="scene-text"><span class="scene-number mono">01 / ORBIT</span><strong>Solar Flux</strong><span class="scene-description">A ring of molten filaments</span></span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </button>
+          <button class="scene-card" type="button" data-scene="1" aria-pressed="false">
+            <canvas class="scene-thumb" width="180" height="124" aria-hidden="true"></canvas>
+            <span class="scene-text"><span class="scene-number mono">02 / SPHERE</span><strong>Ion Bloom</strong><span class="scene-description">A crystalline field of light</span></span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </button>
+          <button class="scene-card" type="button" data-scene="2" aria-pressed="false">
+            <canvas class="scene-thumb" width="180" height="124" aria-hidden="true"></canvas>
+            <span class="scene-text"><span class="scene-number mono">03 / TERRAIN</span><strong>Afterwave</strong><span class="scene-description">A shifting violet horizon</span></span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <div class="local-note mono"><span class="local-dot"></span> AUDIO STAYS ON THIS DEVICE</div>
+      </aside>
+    </div>
+
+    <section class="player" aria-label="Audio player">
+      <div class="track">
+        <button id="play-button" class="play-button" type="button" aria-label="Play demo" title="Play / pause · Space"><svg class="icon"><use href="#play"/></svg></button>
+        <div class="track-text"><strong id="track-name">No track loaded</strong><span id="track-info" class="mono">LOCAL AUDIO PLAYER</span></div>
+      </div>
+      <div class="timeline">
+        <span id="elapsed" class="mono">0:00</span>
+        <div class="wave">
+          <canvas id="waveform" aria-hidden="true"></canvas>
+          <input id="seek" aria-label="Playback position" type="range" min="0" max="1000" value="0" disabled>
+        </div>
+        <span id="duration" class="mono">0:00</span>
+      </div>
+      <div class="player-actions">
+        <button id="mute-button" class="mute-button" type="button" aria-label="Mute"><svg class="icon"><use href="#volume-icon"/></svg></button>
+        <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="80">
+        <span class="player-divider"></span>
+        <button id="demo" class="demo mono" type="button" title="Play the original demo">PLAY DEMO <svg class="icon"><use href="#external"/></svg></button>
+      </div>
+    </section>
+    <p id="status" role="status" hidden></p>
+    <footer class="footer mono">
+      <span>SONORA &nbsp;/&nbsp; <span lang="zh">音乐宇宙</span></span>
+      <span class="keys"><kbd>SPACE</kbd> PLAY / PAUSE <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> SWITCH FORM <kbd>F</kbd> FULLSCREEN</span>
+    </footer>
+  </main>
+
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-top"><span class="eyebrow mono"><span></span> AUDIOVISUAL INSTRUMENT</span><button id="close-about" class="mute-button" type="button" aria-label="Close about"><svg class="icon"><use href="#close"/></svg></button></div>
+    <h2 id="about-title">SONORA<span>.</span></h2>
+    <p>Import a track or play <em>Perihelion</em>, an original synthesized demo. The live spectrum drives three distinct forms, from a torus of molten filaments to a crystalline sphere and a violet horizon.</p>
+    <p>Drag audio onto the view to load it. Drag across the view to orbit the form. Tracks are played and analyzed on your device.</p>
+    <a href="https://github.com/reikaa0721/Sonora" target="_blank" rel="noopener">View source <svg class="icon"><use href="#external"/></svg></a>
+  </dialog>
+</body>
+</html>
